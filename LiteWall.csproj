@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LiteWall</AssemblyName>
+    <RootNamespace>LiteWall</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationIcon Condition="Exists('Assets\LiteWall.ico')">Assets\LiteWall.ico</ApplicationIcon>
+    <Version>3.0.0</Version>
+    <Product>LiteWall</Product>
+    <Description>Ultra-lightweight pure Win32 multi-monitor wallpaper daemon</Description>
+
+    <!-- Ultra-low memory & footprint runtime configuration -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <RetainVMGarbageCollection>false</RetainVMGarbageCollection>
+    <TieredCompilation>false</TieredCompilation>
+    <EventSourceSupport>false</EventSourceSupport>
+    <DebuggerSupport>false</DebuggerSupport>
+    <MetricsSupport>false</MetricsSupport>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+    <StartupHookSupport>false</StartupHookSupport>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultResourceItems>false</EnableDefaultResourceItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="9" />
+    <RuntimeHostConfigurationOption Include="System.Diagnostics.Tracing.EventSource.IsSupported" Value="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="DaemonHost.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\LiteWallActive16.bin" LogicalName="LiteWall.Active16.bin" Condition="Exists('Assets\LiteWallActive16.bin')" />
+    <EmbeddedResource Include="Assets\LiteWallPaused16.bin" LogicalName="LiteWall.Paused16.bin" Condition="Exists('Assets\LiteWallPaused16.bin')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="LiteWall.Core\LiteWall.Core.csproj" />
+  </ItemGroup>
+
+</Project>

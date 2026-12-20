@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LiteWall.UI</AssemblyName>
+    <RootNamespace>LiteWall</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationIcon Condition="Exists('..\Assets\LiteWall.ico')">..\Assets\LiteWall.ico</ApplicationIcon>
+    <Version>3.1.0</Version>
+    <Product>LiteWall UI</Product>
+    <Description>Fast on-demand settings UI and wallpaper cache generator for LiteWall</Description>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <TieredCompilation>false</TieredCompilation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\Assets\LiteWall.ico" LogicalName="LiteWall.App.ico" />
+    <EmbeddedResource Include="..\Assets\LiteWallBrand64.png" LogicalName="LiteWall.Brand64.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LiteWall.Core\LiteWall.Core.csproj" />
+  </ItemGroup>
+
+</Project>

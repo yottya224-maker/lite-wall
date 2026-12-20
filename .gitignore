@@ -1,0 +1,46 @@
+# .NET build and publish
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+[Aa]rtifacts/
+[Dd]ebug*/
+[Rr]elease*/
+[Tt]est[Rr]esults*/
+packages/
+*.nupkg
+*.snupkg
+*.binlog
+*.pdb
+*.coverage*
+*.pubxml
+*.publishsettings
+
+# Visual Studio and editor state
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+*_wpftmp.csproj
+
+# Local files and runtime data
+*.log
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+config.json
+config.json.*
+wpcache/
+.env
+.env.*
+*.pfx
+*.key
+
+# Required application resources
+!/Assets/
+!/Assets/**

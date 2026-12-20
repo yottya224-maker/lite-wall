@@ -1,0 +1,1130 @@
+<Window x:Class="LiteWall.UI.Wpf.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LiteWall"
+        Width="980"
+        Height="760"
+        MinWidth="860"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#0D0F14"
+        Foreground="#F1F5F9"
+        FontFamily="Yu Gothic UI, Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <!-- Color Palette -->
+        <SolidColorBrush x:Key="BgCanvas" Color="#0D0F14"/>
+        <SolidColorBrush x:Key="BgCard" Color="#151822"/>
+        <SolidColorBrush x:Key="BgElevated" Color="#1C202E"/>
+        <SolidColorBrush x:Key="BgSubtle" Color="#10131B"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#252A38"/>
+        <SolidColorBrush x:Key="BorderHover" Color="#3B4258"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+        <SolidColorBrush x:Key="AccentIndigo" Color="#6366F1"/>
+        <SolidColorBrush x:Key="AccentIndigoHover" Color="#4F46E5"/>
+        <SolidColorBrush x:Key="AccentEmerald" Color="#10B981"/>
+        <SolidColorBrush x:Key="AccentAmber" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="AccentSky" Color="#38BDF8"/>
+        <SolidColorBrush x:Key="AccentDanger" Color="#EF4444"/>
+
+        <!-- Primary Button -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentIndigo}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource AccentIndigoHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4338CA"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Button -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#1E2230"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="#2E3548"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#282E42"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#434C66"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1A1E2B"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Subtle Danger Button -->
+        <Style x:Key="GhostDangerButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FCA5A5"/>
+            <Setter Property="BorderBrush" Value="#3D242B"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2D171C"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#EF4444"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Compact Pill Preset Button -->
+        <Style x:Key="PresetButton" TargetType="Button">
+            <Setter Property="Background" Value="#1A1E2B"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderBrush" Value="#2A3042"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="9,4"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#262D40"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Segmented Mode RadioButton -->
+        <Style x:Key="SegmentedTab" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1D2232"/>
+                                <Setter Property="Foreground" Value="#E2E8F0"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource AccentIndigo}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Toggle Switch (CheckBox) -->
+        <Style x:Key="ToggleSwitch" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Grid Width="36" Height="20" Margin="0,0,8,0">
+                                <Border x:Name="track"
+                                        CornerRadius="10"
+                                        Background="#262C3D"
+                                        BorderBrush="#353D54"
+                                        BorderThickness="1"/>
+                                <Ellipse x:Name="thumb"
+                                         Width="14"
+                                         Height="14"
+                                         Fill="#94A3B8"
+                                         HorizontalAlignment="Left"
+                                         VerticalAlignment="Center"
+                                         Margin="3,0,0,0"/>
+                            </Grid>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="track" Property="Background" Value="{StaticResource AccentIndigo}"/>
+                                <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource AccentIndigo}"/>
+                                <Setter TargetName="thumb" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="thumb" Property="Margin" Value="0,0,3,0"/>
+                                <Setter TargetName="thumb" Property="Fill" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="track" Property="BorderBrush" Value="#64748B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dark ComboBox -->
+        <Style x:Key="DarkComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#1C202E"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="#2E3548"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="toggleButton"
+                                          Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="border"
+                                                Background="#1C202E"
+                                                BorderBrush="#2E3548"
+                                                BorderThickness="1"
+                                                CornerRadius="7">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="26"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1"
+                                                      Data="M 0 0 L 4.5 4.5 L 9 0"
+                                                      Stroke="#94A3B8"
+                                                      StrokeThickness="1.5"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="border" Property="BorderBrush" Value="#4B5570"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Margin="10,5,28,5"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+                                <Border MinWidth="{TemplateBinding ActualWidth}"
+                                        Margin="0,4,0,0"
+                                        Background="#1A1E2B"
+                                        BorderBrush="#333B52"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="4">
+                                    <ScrollViewer MaxHeight="240" SnapsToDevicePixels="True">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="#E2E8F0"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="itemBorder" CornerRadius="5" Padding="{TemplateBinding Padding}" Background="Transparent">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter TargetName="itemBorder" Property="Background" Value="#2A3147"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="itemBorder" Property="Background" Value="#312E81"/>
+                                            <Setter Property="Foreground" Value="White"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dark Thin ScrollBar -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="7"/>
+            <Setter Property="MinWidth" Value="7"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="#333A4F" CornerRadius="3.5" Margin="1,2"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#0D0F14" Margin="0">
+        <Grid Margin="22,16,22,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- 0: Header -->
+            <RowDefinition Height="Auto"/> <!-- 1: Alerts -->
+            <RowDefinition Height="Auto"/> <!-- 2: Monitor Selector Cards -->
+            <RowDefinition Height="*"/>    <!-- 3: Selected Monitor Editor -->
+            <RowDefinition Height="Auto"/> <!-- 4: Global Options + Footer Actions -->
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Header Bar -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,14" LastChildFill="False">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <!-- Brand Mark (exact match with Tray & App Icon) -->
+                <Image x:Name="HeaderBrandIcon"
+                       Width="28"
+                       Height="28"
+                       Margin="0,0,10,0"
+                       VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock Text="LiteWall" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <Border x:Name="StatusBadgeBorder" CornerRadius="6" Padding="9,3" Background="#141922" BorderBrush="#273142" BorderThickness="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="#22C55E" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="StatusBadgeText" Text="稼働中" FontSize="11.5" FontWeight="SemiBold" Foreground="#E2E8F0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                <Button x:Name="IdentifyButton" Content="モニターを識別" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnIdentifyMonitorsClick"/>
+                <Button x:Name="RefreshButton" Content="再検出" Style="{StaticResource SecondaryButton}" Click="OnRefreshMonitorsClick"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Row 1: Contextual Alert Banners -->
+        <StackPanel Grid.Row="1">
+            <!-- Wallpaper Engine Running Warning -->
+            <Border x:Name="WallpaperEngineBanner"
+                    Visibility="Collapsed"
+                    Background="#2A1D0D"
+                    BorderBrush="#D97706"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="12,9"
+                    Margin="0,0,0,10">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right"
+                            Content="再チェック"
+                            Style="{StaticResource SecondaryButton}"
+                            Padding="10,4"
+                            FontSize="11.5"
+                            Margin="10,0,0,0"
+                            Click="OnRecheckAlertsClick"/>
+                    <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" FontSize="12.5" Foreground="#FDE68A">
+                        <Run Text="⚠ Wallpaper Engine が起動中です。" FontWeight="SemiBold"/>
+                        <Run Text=" Wallpaper Engine の画面がデスクトップ壁紙を覆うため、LiteWall の壁紙を表示するには Wallpaper Engine を終了してください。"/>
+                    </TextBlock>
+                </DockPanel>
+            </Border>
+
+            <!-- Windows Auto Accent Color Warning -->
+            <Border x:Name="AccentColorBanner"
+                    Visibility="Collapsed"
+                    Background="#261E0F"
+                    BorderBrush="#B45309"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="12,9"
+                    Margin="0,0,0,10">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right"
+                            Content="Windowsの色設定を開く"
+                            Style="{StaticResource SecondaryButton}"
+                            Padding="10,4"
+                            FontSize="11.5"
+                            Margin="10,0,0,0"
+                            Click="OnOpenAccentColorSettingsClick"/>
+                    <TextBlock TextWrapping="Wrap"
+                               VerticalAlignment="Center"
+                               FontSize="12.5"
+                               Foreground="#FEF08A"
+                               Text="⚠ Windowsの「背景から自動的にアクセントカラーを選ぶ」がONです。切替時のカクつき防止のためOFFをおすすめします。"/>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Row 2: Dual / Multi-Monitor Selector Strip -->
+        <Grid Grid.Row="2" Margin="-5,0,-5,14">
+            <ItemsControl x:Name="MonitorCardsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border x:Name="CardBorder"
+                                Margin="5,0,5,0"
+                                Height="106"
+                                CornerRadius="12"
+                                Background="{Binding CardBackground}"
+                                BorderBrush="{Binding CardBorderBrush}"
+                                BorderThickness="{Binding CardBorderThickness}"
+                                Padding="12"
+                                Cursor="Hand"
+                                MouseLeftButtonUp="OnMonitorCardClick"
+                                Tag="{Binding DevicePath}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="136"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Live wallpaper mini thumbnail -->
+                                <Border Grid.Column="0" CornerRadius="8" Background="#0D0F14" ClipToBounds="True" BorderBrush="#2A3042" BorderThickness="1">
+                                    <Grid>
+                                        <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <TextBlock Text="No Image"
+                                                   FontSize="10"
+                                                   Foreground="#475569"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Visibility="{Binding EmptyThumbVisibility}"/>
+                                        <Border HorizontalAlignment="Left"
+                                                VerticalAlignment="Top"
+                                                Margin="5"
+                                                MinWidth="20"
+                                                Height="20"
+                                                CornerRadius="5"
+                                                Background="#CC0F121C"
+                                                BorderBrush="{Binding NumberBadgeBrush}"
+                                                BorderThickness="1"
+                                                Padding="5,0">
+                                            <TextBlock Text="{Binding DisplayNumber}" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Monitor Info -->
+                                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock Text="{Binding ShortLabel}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                        <Border CornerRadius="5" Padding="6,1.5" Margin="8,0,0,0" Background="{Binding RoleBadgeBackground}" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding RoleBadge}" FontSize="10.5" FontWeight="SemiBold" Foreground="{Binding RoleBadgeForeground}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="#94A3B8" TextTrimming="CharacterEllipsis" Margin="0,0,0,8"/>
+                                    <Border HorizontalAlignment="Left"
+                                            CornerRadius="6"
+                                            Padding="8,2.5"
+                                            Background="{Binding ModeBadgeBackground}"
+                                            BorderBrush="{Binding ModeBadgeBorder}"
+                                            BorderThickness="1">
+                                        <TextBlock Text="{Binding ModeBadgeText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{Binding ModeBadgeForeground}"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+
+        <!-- Row 3: Selected Monitor Editor Card -->
+        <Border Grid.Row="3"
+                Background="{StaticResource BgCard}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="18,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Editor Header: Monitor Name + Segmented Mode Switcher -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,14" LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <TextBlock x:Name="SelectedMonitorTitle" Text="モニター 1 (メイン)" FontSize="15.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock x:Name="SelectedMonitorSubtitle" Text="" FontSize="12" Foreground="#94A3B8" Margin="0,1,0,0"/>
+                    </StackPanel>
+
+                    <Border DockPanel.Dock="Right"
+                            Background="#0E1118"
+                            BorderBrush="#252A38"
+                            BorderThickness="1"
+                            CornerRadius="9"
+                            Padding="3"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="ModeNoneRadio" Content="管理しない" GroupName="MonitorMode" Style="{StaticResource SegmentedTab}" Checked="OnModeRadioChecked"/>
+                            <RadioButton x:Name="ModeStaticRadio" Content="1枚固定" GroupName="MonitorMode" Style="{StaticResource SegmentedTab}" Checked="OnModeRadioChecked"/>
+                            <RadioButton x:Name="ModeSlideshowRadio" Content="ランダム切替" GroupName="MonitorMode" Style="{StaticResource SegmentedTab}" Checked="OnModeRadioChecked"/>
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+
+                <!-- Mode: None -->
+                <Border x:Name="PanelNone"
+                        Grid.Row="1"
+                        Visibility="Collapsed"
+                        Background="#0F121A"
+                        BorderBrush="#222736"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="このモニターの壁紙は LiteWall で管理しません" FontSize="14.5" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                        <TextBlock Text="右上のモードから「1枚固定」または「ランダム切替」を選ぶと設定できます。" FontSize="12.5" Foreground="#64748B" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Mode: Static -->
+                <Grid x:Name="PanelStatic" Grid.Row="1" Visibility="Collapsed">
+                    <!-- Shared Gallery Mode (1-click static selection from shared images) -->
+                    <Grid x:Name="StaticSharedPanel" Visibility="Visible">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                <Button Content="＋ 画像を追加" Style="{StaticResource PrimaryButton}" Padding="14,6" Margin="0,0,8,0" Click="OnAddImagesClick"/>
+                                <Button Content="フォルダから追加" Style="{StaticResource SecondaryButton}" Padding="12,6" Margin="0,0,8,0" Click="OnAddFolderClick"/>
+                                <Button Content="固定を解除" Style="{StaticResource SecondaryButton}" Padding="12,6" Click="OnClearStaticImageClick"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                <TextBlock Text="クリックした画像をこのモニターに固定表示" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <Border Background="#1C202E" BorderBrush="#2A3042" BorderThickness="1" CornerRadius="6" Padding="9,2.5">
+                                    <TextBlock x:Name="StaticSharedCountText" Text="共有画像: 0枚" FontSize="11.5" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+                                </Border>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Border Grid.Row="1"
+                                Background="#0E1118"
+                                BorderBrush="#252A38"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                AllowDrop="True"
+                                DragOver="OnStaticDragOver"
+                                Drop="OnStaticDrop"
+                                Padding="8">
+                            <Grid>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsControl x:Name="StaticSharedImagesControl">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border x:Name="StaticThumbCard"
+                                                        Width="156"
+                                                        Height="108"
+                                                        Margin="5"
+                                                        CornerRadius="8"
+                                                        Background="#161925"
+                                                        BorderBrush="{Binding CardBorderBrush}"
+                                                        BorderThickness="1.5"
+                                                        ClipToBounds="True"
+                                                        Cursor="Hand"
+                                                        ToolTip="{Binding FullPath}"
+                                                        Tag="{Binding FullPath}"
+                                                        MouseLeftButtonUp="OnStaticCardClick">
+                                                    <Grid>
+                                                        <Image Source="{Binding Thumbnail}"
+                                                               Stretch="UniformToFill"
+                                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                                                        <!-- Fixed Badge -->
+                                                        <Border HorizontalAlignment="Left"
+                                                                VerticalAlignment="Top"
+                                                                Margin="6"
+                                                                CornerRadius="4"
+                                                                Background="#D9064E3B"
+                                                                BorderBrush="#10B981"
+                                                                BorderThickness="1"
+                                                                Padding="5,1"
+                                                                Visibility="{Binding ActiveBadgeVisibility}">
+                                                            <TextBlock Text="固定中" FontSize="9.5" FontWeight="Bold" Foreground="#A7F3D0"/>
+                                                        </Border>
+
+                                                        <!-- Bottom Filename Scrim -->
+                                                        <Border VerticalAlignment="Bottom" Padding="7,12,7,5">
+                                                            <Border.Background>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                    <GradientStop Color="#000D0F14" Offset="0"/>
+                                                                    <GradientStop Color="#CC0D0F14" Offset="0.65"/>
+                                                                    <GradientStop Color="#E60D0F14" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Border.Background>
+                                                            <TextBlock Text="{Binding FileName}"
+                                                                       FontSize="11"
+                                                                       Foreground="#F1F5F9"
+                                                                       TextTrimming="CharacterEllipsis"/>
+                                                        </Border>
+
+                                                        <!-- Hover Delete Button -->
+                                                        <Button x:Name="StaticDeleteBtn"
+                                                                Content="×"
+                                                                Width="22"
+                                                                Height="22"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Top"
+                                                                Margin="5"
+                                                                Foreground="White"
+                                                                FontSize="13"
+                                                                FontWeight="Bold"
+                                                                Cursor="Hand"
+                                                                Opacity="0"
+                                                                Tag="{Binding FullPath}"
+                                                                Click="OnRemoveSingleImageClick">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border x:Name="sdb" Background="#CC1E2230" CornerRadius="11" BorderBrush="#64748B" BorderThickness="1">
+                                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="sdb" Property="Background" Value="#E6DC2626"/>
+                                                                            <Setter TargetName="sdb" Property="BorderBrush" Value="#F87171"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </Grid>
+                                                </Border>
+                                                <DataTemplate.Triggers>
+                                                    <Trigger SourceName="StaticThumbCard" Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="StaticDeleteBtn" Property="Opacity" Value="1"/>
+                                                    </Trigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+
+                                <StackPanel x:Name="StaticSharedEmptyHint"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Visibility="Collapsed">
+                                    <TextBlock Text="画像がまだ登録されていません" FontSize="14" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="上の「＋ 画像を追加」またはエクスプローラーから画像をドロップしてください" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Separate Mode (per-monitor single image picker) -->
+                    <Grid x:Name="StaticSeparatePanel" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                                Background="#0E1118"
+                                BorderBrush="#2C3347"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Margin="0,0,0,12"
+                                ClipToBounds="True"
+                                AllowDrop="True"
+                                DragOver="OnStaticDragOver"
+                                Drop="OnStaticDrop">
+                            <Grid>
+                                <Image x:Name="StaticPreviewImage" Stretch="Uniform" Margin="8" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <StackPanel x:Name="StaticEmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="🖼" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,8" Opacity="0.7"/>
+                                    <TextBlock Text="固定表示する画像をここにドラッグ＆ドロップ" FontSize="13.5" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="または下の「画像を選択...」からファイルを選んでください" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <DockPanel Grid.Row="1" LastChildFill="True">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
+                                <Button Content="画像を選択..." Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="OnBrowseStaticImageClick"/>
+                                <Button Content="クリア" Style="{StaticResource SecondaryButton}" Click="OnClearStaticImageClick"/>
+                            </StackPanel>
+                            <Border Background="#0E1118" BorderBrush="#252A38" BorderThickness="1" CornerRadius="8" Padding="12,0">
+                                <TextBlock x:Name="StaticPathText"
+                                           Text="未選択"
+                                           VerticalAlignment="Center"
+                                           Foreground="#CBD5E1"
+                                           FontSize="12.5"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </Border>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- Mode: Slideshow -->
+                <Grid x:Name="PanelSlideshow" Grid.Row="1" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Toolbar Row 1: Interval + Presets + Shuffle + Next -->
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                            <TextBlock Text="切替間隔" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBox x:Name="IntervalTextBox"
+                                     Width="56"
+                                     Height="30"
+                                     Text="1"
+                                     TextAlignment="Center"
+                                     Background="#1C202E"
+                                     Foreground="#F1F5F9"
+                                     BorderBrush="#2E3548"
+                                     BorderThickness="1"
+                                     FontSize="13"
+                                     VerticalContentAlignment="Center"
+                                     Margin="0,0,6,0"
+                                     TextChanged="OnIntervalChanged"
+                                     LostFocus="OnIntervalLostFocus">
+                                <TextBox.Template>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Border x:Name="tbBorder"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="7">
+                                            <ScrollViewer x:Name="PART_ContentHost" Margin="2,0" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="tbBorder" Property="BorderBrush" Value="{StaticResource AccentIndigo}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </TextBox.Template>
+                            </TextBox>
+                            <ComboBox x:Name="IntervalUnitCombo"
+                                      Style="{StaticResource DarkComboBox}"
+                                      Width="68"
+                                      Margin="0,0,10,0"
+                                      SelectionChanged="OnIntervalUnitChanged">
+                                <ComboBoxItem Content="秒"/>
+                                <ComboBoxItem Content="分"/>
+                            </ComboBox>
+                            <Button Content="30秒" Style="{StaticResource PresetButton}" Click="OnPresetClick" Tag="30"/>
+                            <Button Content="1分" Style="{StaticResource PresetButton}" Click="OnPresetClick" Tag="60"/>
+                            <Button Content="5分" Style="{StaticResource PresetButton}" Click="OnPresetClick" Tag="300"/>
+                            <Button Content="10分" Style="{StaticResource PresetButton}" Click="OnPresetClick" Tag="600"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <Border Background="#0E1118"
+                                    BorderBrush="#252A38"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="2"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="OrderRandomRadio"
+                                                 Content="ランダム"
+                                                 GroupName="PlaybackOrderGroup"
+                                                 Style="{StaticResource SegmentedTab}"
+                                                 Padding="11,4"
+                                                 FontSize="12"
+                                                 Checked="OnPlaybackOrderRadioChecked"/>
+                                    <RadioButton x:Name="OrderSequentialRadio"
+                                                 Content="順番通り"
+                                                 GroupName="PlaybackOrderGroup"
+                                                 Style="{StaticResource SegmentedTab}"
+                                                 Padding="11,4"
+                                                 FontSize="12"
+                                                 Checked="OnPlaybackOrderRadioChecked"/>
+                                </StackPanel>
+                            </Border>
+                            <Button Content="今すぐ次へ" Style="{StaticResource SecondaryButton}" Padding="12,5" Click="OnAdvanceNowClick"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Toolbar Row 2: Add / Folder / Clear + Count -->
+                    <DockPanel Grid.Row="1" Margin="0,0,0,10" LastChildFill="False">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                            <Button Content="＋ 画像を追加" Style="{StaticResource PrimaryButton}" Padding="14,6" Margin="0,0,8,0" Click="OnAddImagesClick"/>
+                            <Button Content="フォルダから追加" Style="{StaticResource SecondaryButton}" Padding="12,6" Margin="0,0,8,0" Click="OnAddFolderClick"/>
+                            <Button Content="すべてクリア" Style="{StaticResource GhostDangerButton}" Padding="11,6" Click="OnClearImagesClick"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <TextBlock x:Name="SlideshowHintText" Text="画像やフォルダを下にドロップ可（ドラッグで並び替え可）" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Border Background="#1C202E" BorderBrush="#2A3042" BorderThickness="1" CornerRadius="6" Padding="9,2.5">
+                                <TextBlock x:Name="ImageCountText" Text="共有画像: 0枚" FontSize="11.5" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Main Body: Spacious Thumbnail Card Grid -->
+                    <Border Grid.Row="2"
+                            Background="#0E1118"
+                            BorderBrush="#252A38"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            AllowDrop="True"
+                            DragOver="OnSlideshowDragOver"
+                            Drop="OnSlideshowDrop"
+                            Padding="8">
+                        <Grid>
+                            <ScrollViewer x:Name="SlideshowScrollViewer"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl x:Name="SlideshowImagesControl">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border x:Name="ThumbCard"
+                                                    Width="156"
+                                                    Height="108"
+                                                    Margin="5"
+                                                    CornerRadius="8"
+                                                    Background="#161925"
+                                                    BorderBrush="{Binding CardBorderBrush}"
+                                                    BorderThickness="1.5"
+                                                    ClipToBounds="True"
+                                                    Cursor="Hand"
+                                                    AllowDrop="True"
+                                                    Tag="{Binding FullPath}"
+                                                    ToolTip="{Binding FullPath}"
+                                                    PreviewMouseLeftButtonDown="OnSlideCardMouseDown"
+                                                    PreviewMouseMove="OnSlideCardMouseMove"
+                                                    DragOver="OnSlideCardDragOver"
+                                                    DragLeave="OnSlideCardDragLeave"
+                                                    Drop="OnSlideCardDrop">
+                                                <Grid>
+                                                    <Image Source="{Binding Thumbnail}"
+                                                           Stretch="UniformToFill"
+                                                           RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                                                    <!-- Top-left Badges: Order Number + Active Badge -->
+                                                    <StackPanel Orientation="Horizontal"
+                                                                HorizontalAlignment="Left"
+                                                                VerticalAlignment="Top"
+                                                                Margin="6">
+                                                        <Border CornerRadius="4"
+                                                                Background="#CC0F121C"
+                                                                BorderBrush="#6366F1"
+                                                                BorderThickness="1"
+                                                                Padding="5,1"
+                                                                Margin="0,0,4,0"
+                                                                Visibility="{Binding OrderIndexVisibility}">
+                                                            <TextBlock Text="{Binding OrderNumber}" FontSize="9.5" FontWeight="Bold" Foreground="#E0E7FF"/>
+                                                        </Border>
+                                                        <Border CornerRadius="4"
+                                                                Background="#D9064E3B"
+                                                                BorderBrush="#10B981"
+                                                                BorderThickness="1"
+                                                                Padding="5,1"
+                                                                Visibility="{Binding ActiveBadgeVisibility}">
+                                                            <TextBlock Text="表示中" FontSize="9.5" FontWeight="Bold" Foreground="#A7F3D0"/>
+                                                        </Border>
+                                                    </StackPanel>
+
+                                                    <!-- Bottom Filename Scrim -->
+                                                    <Border VerticalAlignment="Bottom" Padding="7,12,7,5">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Color="#000D0F14" Offset="0"/>
+                                                                <GradientStop Color="#CC0D0F14" Offset="0.65"/>
+                                                                <GradientStop Color="#E60D0F14" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock Text="{Binding FileName}"
+                                                                   FontSize="11"
+                                                                   Foreground="#F1F5F9"
+                                                                   TextTrimming="CharacterEllipsis"/>
+                                                    </Border>
+
+                                                    <!-- Hover Action Controls (Reorder Arrows + Delete) -->
+                                                    <StackPanel x:Name="CardActions"
+                                                                Orientation="Horizontal"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Top"
+                                                                Margin="5"
+                                                                Opacity="0">
+                                                        <Button Content="◀"
+                                                                Width="20"
+                                                                Height="22"
+                                                                Margin="0,0,3,0"
+                                                                Foreground="#E2E8F0"
+                                                                FontSize="9"
+                                                                Cursor="Hand"
+                                                                ToolTip="前へ移動"
+                                                                Visibility="{Binding ReorderButtonsVisibility}"
+                                                                Tag="{Binding FullPath}"
+                                                                Click="OnMoveImageLeftClick">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border x:Name="ab" Background="#CC1E2230" CornerRadius="6" BorderBrush="#64748B" BorderThickness="1">
+                                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="ab" Property="Background" Value="#E64F46E5"/>
+                                                                            <Setter TargetName="ab" Property="BorderBrush" Value="#818CF8"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                        <Button Content="▶"
+                                                                Width="20"
+                                                                Height="22"
+                                                                Margin="0,0,3,0"
+                                                                Foreground="#E2E8F0"
+                                                                FontSize="9"
+                                                                Cursor="Hand"
+                                                                ToolTip="後ろへ移動"
+                                                                Visibility="{Binding ReorderButtonsVisibility}"
+                                                                Tag="{Binding FullPath}"
+                                                                Click="OnMoveImageRightClick">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border x:Name="ab" Background="#CC1E2230" CornerRadius="6" BorderBrush="#64748B" BorderThickness="1">
+                                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="ab" Property="Background" Value="#E64F46E5"/>
+                                                                            <Setter TargetName="ab" Property="BorderBrush" Value="#818CF8"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                        <Button x:Name="DeleteBtn"
+                                                                Content="×"
+                                                                Width="22"
+                                                                Height="22"
+                                                                Foreground="White"
+                                                                FontSize="13"
+                                                                FontWeight="Bold"
+                                                                Cursor="Hand"
+                                                                Tag="{Binding FullPath}"
+                                                                Click="OnRemoveSingleImageClick">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border x:Name="db" Background="#CC1E2230" CornerRadius="11" BorderBrush="#64748B" BorderThickness="1">
+                                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="db" Property="Background" Value="#E6DC2626"/>
+                                                                            <Setter TargetName="db" Property="BorderBrush" Value="#F87171"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                            <DataTemplate.Triggers>
+                                                <Trigger SourceName="ThumbCard" Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="CardActions" Property="Opacity" Value="1"/>
+                                                </Trigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <!-- Empty state -->
+                            <StackPanel x:Name="SlideshowEmptyHint"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Visibility="Collapsed">
+                                <TextBlock Text="画像がまだ登録されていません" FontSize="14" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Center"/>
+                                <TextBlock Text="上の「＋ 画像を追加」またはエクスプローラーから画像をドロップしてください" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Row 4: Global Settings & Bottom Action Bar -->
+        <StackPanel Grid.Row="4" Margin="0,12,0,0">
+            <!-- Global Options Row -->
+            <Border Background="{StaticResource BgCard}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14,9"
+                    Margin="0,0,0,12">
+                <DockPanel LastChildFill="False">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <TextBlock Text="表示方法" FontSize="12.5" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="PositionCombo"
+                                  Style="{StaticResource DarkComboBox}"
+                                  Width="178"
+                                  SelectionChanged="OnPositionChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <CheckBox x:Name="ShareImagesToggle"
+                                  Content="モニター間で画像を共有"
+                                  Style="{StaticResource ToggleSwitch}"
+                                  Margin="0,0,14,0"
+                                  Checked="OnShareImagesToggled"
+                                  Unchecked="OnShareImagesToggled"/>
+                        <CheckBox x:Name="PauseFullscreenToggle"
+                                  Content="フルスクリーン中は一時停止"
+                                  Style="{StaticResource ToggleSwitch}"
+                                  Margin="0,0,14,0"
+                                  Checked="OnGlobalOptionChanged"
+                                  Unchecked="OnGlobalOptionChanged"/>
+                        <CheckBox x:Name="AutoStartToggle"
+                                  Content="起動時に自動起動"
+                                  ToolTip="Windows起動時にトレイへ最小化して自動起動"
+                                  Style="{StaticResource ToggleSwitch}"
+                                  Checked="OnGlobalOptionChanged"
+                                  Unchecked="OnGlobalOptionChanged"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Action Footer (Strict Single Row — Auto-Save enabled, no Save button needed) -->
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Button x:Name="PauseToggleButton"
+                            Content="一時停止"
+                            Style="{StaticResource SecondaryButton}"
+                            MinWidth="96"
+                            Click="OnPauseToggleClick"/>
+                    <TextBlock x:Name="ToastText"
+                               Text=""
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="#34D399"
+                               VerticalAlignment="Center"
+                               Margin="14,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Content="閉じる（トレイ常駐）"
+                            Style="{StaticResource SecondaryButton}"
+                            Width="176"
+                            Height="36"
+                            Click="OnCloseToTrayClick"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
